@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This app deploys a minimal Solidity contract on Sepolia using MetaKeep developer wallet signing.
 
-## Getting Started
+Quick start
 
-First, run the development server:
+1. Create a `.env` file in the project root with below details:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+ALCHEMY_SEPOLIA_RPC_URL=YOUR_ALCHEMY_SEPOLIA_RPC
+METAKEEP_SIGN_URL=https://api.metakeep.xyz/v2/app/sign/transaction
+DEV_WALLET_ADDRESS=YOUR_DEV_WALLET_ADDRESS
+METAKEEP_API_KEY=YOUR_METAKEEP_API_KEY
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies and run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm i
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Open http://localhost:3000 and click Deploy.
 
-## Learn More
+Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Contract: `HelloWorld` with constructor(string message) and `setMessage`.
+- Signing happens server-side via MetaKeep API; transaction is broadcast via Alchemy Sepolia RPC.
